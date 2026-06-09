@@ -2,41 +2,50 @@ import { NextPage } from "next"
 import { useRouter } from "next/router"
 import dashboardRoutes, { DashboardRoute, Roles } from "../../routes"
 import { ParsedUrlQuery } from 'querystring'
-import { useEffect, useMemo } from "react"
+import { useCallback, useEffect, useMemo } from "react"
 import { context } from "../../store"
 
 const Dashboard: NextPage = () => {
   const ctx = context()
   const router = useRouter()
 
-  // getting role from decrypt jwt
   const currentRole = Roles.ADMIN
-
-  // this directory
   const parentSlug = "/dashboard"
-
   const routeArr = router.asPath.split('/').filter(path => path)
 
+  const redirectToPage = useCallback((route: DashboardRoute) => {
+    router.push(parentSlug + route.url)
+  }, [router])
+
   const leftSidebarRenderer = (routes: Array<DashboardRoute>) => {
-    const redirectToPage = (route: DashboardRoute) => {
-      router.push(parentSlug + route.url)
+    const listItemRenderer = (route: DashboardRoute, index: number) => {
+      if(route.isSidebarRendered && route.roles.find(role => role === currentRole)) {
+        const isActive = router.asPath.startsWith(parentSlug + route.url)
+        return (
+          <li key={index}>
+            <button
+              className={`w-full rounded-md px-3 py-2 text-left text-sm transition ${
+                isActive
+                  ? "bg-indigo-600 text-white"
+                  : "text-slate-700 hover:bg-slate-100"
+              }`}
+              onClick={() => redirectToPage(route)}
+            >
+              {route.title}
+            </button>
+            {route.childrens && (
+              <ul className="ml-3 mt-1 space-y-1 border-l border-slate-200 pl-2">
+                {leftSidebarRenderer(route.childrens)}
+              </ul>
+            )}
+          </li>
+        )
+      }
     }
-    const listItemRenderer = (route: DashboardRoute,index: number) => {
-      if(route.isSidebarRendered && route.roles.find(role => role === currentRole)) return (
-        <li key={index}>
-          <button onClick={()=>redirectToPage(route)}>{route.title}</button>
-          {route.childrens && leftSidebarRenderer(route.childrens)}
-        </li>
-      )
-    }
-    return (
-      <ul>
-        {routes.map((route,index) => listItemRenderer(route,index))}
-      </ul>
-    )
+    return routes.map((route, index) => listItemRenderer(route, index))
   }
 
-  const findSelectedMenu = () => {
+  const findSelectedMenu = useCallback(() => {
     let tempMenus: Array<DashboardRoute> = []
 
     const recursiveFunc = (menus: Array<DashboardRoute>, parentUrl?: string) => {
@@ -67,11 +76,11 @@ const Dashboard: NextPage = () => {
       if(routeArr.length === splitUrl.length && isMatch && menu.roles.find(role => role === currentRole)) return true
       else return false
     })
-  }
+  }, [routeArr])
 
-  const routeSelected = useMemo(()=>findSelectedMenu(), [router.asPath])
+  const routeSelected = useMemo(() => findSelectedMenu(), [findSelectedMenu])
 
-  const routeSelectedListener = () => {
+  useEffect(() => {
     if(routeSelected) {
       let slug: ParsedUrlQuery = {}
 
@@ -88,18 +97,25 @@ const Dashboard: NextPage = () => {
     else ctx.dispatch({
       currentSlug: undefined
     })
-  }
-
-  useEffect(routeSelectedListener, [routeSelected])
+  }, [routeSelected, ctx, routeArr])
 
   return (
-    <div style={{display:'flex', flexDirection: 'row'}}>
-      {/* LEFT SIDEBAR */}
-      {leftSidebarRenderer(dashboardRoutes)}
-      {/* CONTENT */}
-      <div style={{padding: 10}}>
-        {routeSelected?.component || "404 Not Found!"}
-      </div>
+    <div className="flex min-h-screen bg-slate-50">
+      <aside className="w-64 border-r border-slate-200 bg-white p-4">
+        <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          Navigation
+        </p>
+        <ul className="space-y-1">
+          {leftSidebarRenderer(dashboardRoutes)}
+        </ul>
+      </aside>
+      <main className="flex-1 p-6">
+        {routeSelected?.component || (
+          <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-slate-500">
+            404 Not Found!
+          </div>
+        )}
+      </main>
     </div>
   )
 }

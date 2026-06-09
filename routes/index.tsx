@@ -25,7 +25,7 @@ export interface DashboardRoute {
 const dashboardRoutes: Array<DashboardRoute> = [
   {
     url: "/home",
-    title: "Dashboard Menu",
+    title: "Beranda",
     isSidebarRendered: true,
     component: <DashboardPage />,
     roles: [Roles.ADMIN]

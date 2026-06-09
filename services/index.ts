@@ -35,7 +35,8 @@ export const usePostServices = () => {
     getPosts: () => instance().get("/posts"),
     getPostById: (id: string) => instance().get(`/posts/${id}`),
     createPost: (payload: Pick<IPost, "id">) => instance().post(`/posts/`, payload),
-    updatePostByIdL: (payload: IPost, id: string) => instance().put(`/post/${id}`, payload)
+    updatePostById: (payload: IPost, id: string) => instance().put(`/posts/${id}`, payload),
+    deletePostById: (id: string) => instance().delete(`/posts/${id}`)
   }
 
 
