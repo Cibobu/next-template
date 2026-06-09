@@ -7,26 +7,21 @@ const ListPage: FC = () => {
   return (
     <div>
       <div style={{display:'flex', flexDirection:'row', justifyContent: 'space-between'}}>
-        <span>ListPage</span>
-        <button onClick={()=>router.push("/dashboard/master-data/create")}>create item</button>
+        <span>Upstream List View</span>
+        <button onClick={()=>router.push("/dashboard/master-data/create")}>add new record</button>
       </div>
-      <table style={{border: '1px solid black'}}>
+      <table style={{border: '1px solid #f97316', width: '100%'}}>
         <thead>
           <tr>
-            <td>name</td>
-            <td colSpan={2}>action</td>
+            <td>record name</td>
+            <td colSpan={2}>operations</td>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Detail 1</td>
-            <td><button onClick={()=>router.push("/dashboard/master-data/1/detail")}>see detail</button></td>
-            <td><button onClick={()=>router.push("/dashboard/master-data/1/edit")}>edit detail</button></td>
-          </tr>
-          <tr>
-            <td>Detail 2</td>
-            <td><button onClick={()=>router.push("/dashboard/master-data/2/detail")}>see detail</button></td>
-            <td><button onClick={()=>router.push("/dashboard/master-data/2/edit")}>edit detail</button></td>
+            <td>Upstream Item A</td>
+            <td><button onClick={()=>router.push("/dashboard/master-data/1/detail")}>view</button></td>
+            <td><button onClick={()=>router.push("/dashboard/master-data/1/edit")}>modify</button></td>
           </tr>
         </tbody>
       </table>

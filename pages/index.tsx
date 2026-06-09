@@ -37,7 +37,7 @@ const Home: NextPage = () => {
   return (
     <div className={styles.container}>
       <h1 className="text-3xl font-bold underline">
-        Hello world!
+        Welcome to Dashboard Portal
       </h1>
       <Head>
         <title>Create Next App</title>
@@ -56,7 +56,7 @@ const Home: NextPage = () => {
         <option value="INACTIVE">Inactive</option>
       </select>
 
-      <button onClick={()=>router.push("/dashboard/home")}>Go to Dashboard</button>
+      <button onClick={()=>router.push("/dashboard/home")}>Enter Admin Panel</button>
 
       <LazyComponent>
         <div style={{border: '1px solid red'}}>

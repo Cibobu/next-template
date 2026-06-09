@@ -93,12 +93,14 @@ const Dashboard: NextPage = () => {
   useEffect(routeSelectedListener, [routeSelected])
 
   return (
-    <div style={{display:'flex', flexDirection: 'row'}}>
-      {/* LEFT SIDEBAR */}
-      {leftSidebarRenderer(dashboardRoutes)}
+    <div style={{display:'flex', flexDirection: 'row', background: '#fff7ed'}}>
+      {/* LEFT SIDEBAR - UPSTREAM STYLE */}
+      <nav style={{ width: 220, borderRight: '2px solid #fdba74', padding: 12 }}>
+        {leftSidebarRenderer(dashboardRoutes)}
+      </nav>
       {/* CONTENT */}
-      <div style={{padding: 10}}>
-        {routeSelected?.component || "404 Not Found!"}
+      <div style={{padding: 16, flex: 1}}>
+        {routeSelected?.component || "Halaman tidak ditemukan (upstream)."}
       </div>
     </div>
   )
